@@ -1,0 +1,16 @@
+{
+  "name": "amis-harvest-festival-animation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "阿美族豐年祭介紹動畫（10 分鐘，含配音）",
+  "scripts": {
+    "tts": "python3 tools/tts.py",
+    "timeline": "python3 tools/timeline.py",
+    "audio": "python3 tools/audio.py",
+    "render": "node src/render.js",
+    "build": "bash build.sh"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.68"
+  }
+}
