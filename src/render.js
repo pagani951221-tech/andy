@@ -17,9 +17,13 @@ for (const f of ['NotoSansTC-Regular', 'NotoSansTC-Bold', 'NotoSerifTC-Bold']) {
 }
 const L = require('./lib');
 const { W, H, C, clamp, prog, E, win, alpha, rr, txt, measure, band, poly } = L;
-const TL = JSON.parse(fs.readFileSync(path.join(ROOT, 'build', 'timeline.json'), 'utf8'));
+// PROJECT 環境變數指定影片專案目錄（預設是本目錄，也就是原本的豐年祭影片）
+const PROJ = path.resolve(ROOT, process.env.PROJECT || '.');
+const TL = JSON.parse(fs.readFileSync(path.join(PROJ, 'build', 'timeline.json'), 'utf8'));
 const FPS = TL.fps;
-const scenes = Object.assign({}, require('./scenes/part1'), require('./scenes/part2'), require('./scenes/part3'));
+const scenes = fs.existsSync(path.join(PROJ, 'scenes.js')) ? require(path.join(PROJ, 'scenes.js'))
+  : Object.assign({}, require('./scenes/part1'), require('./scenes/part2'), require('./scenes/part3'));
+if (scenes.__default) scenes.__default.TL = TL;
 
 const canvas = createCanvas(W, H), ctx = canvas.getContext('2d');
 const layerCanvas = createCanvas(W, H), layerCtx = layerCanvas.getContext('2d');
@@ -97,11 +101,11 @@ function drawFrame(f) {
   const T = f / FPS, sc = sceneAt(T), t = T - sc.start;
   ctx.save(); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.fillStyle = C.cream; ctx.fillRect(0, 0, W, H);
-  const fn = scenes[sc.id];
-  if (fn) { ctx.save(); fn(ctx, t, helper(sc, t, T)); ctx.restore(); }
+  const fn = scenes[sc.id] || scenes.__default;
+  if (fn) { ctx.save(); fn(ctx, t, helper(sc, t, T), sc); ctx.restore(); }
   else txt(ctx, sc.id, W / 2, H / 2, { size: 120 });
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-  chapterCard(sc, t);
+  if (!scenes.__noChapterCard) chapterCard(sc, t);
   subtitle(sc, t);
   const last = sc.index === TL.scenes.length - 1, D = 0.5;
   if (sc.index > 0) wipe(E.io(prog(t, 0, D)), -1);
@@ -128,7 +132,7 @@ async function renderRange(f0, f1, out) {
 }
 
 async function renderAll(force) {
-  const segDir = path.join(ROOT, 'build', 'seg'); fs.mkdirSync(segDir, { recursive: true });
+  const segDir = path.join(PROJ, 'build', 'seg'); fs.mkdirSync(segDir, { recursive: true });
   const CH = 450, jobs = [];
   for (let f = 0; f < TL.frames; f += CH) jobs.push([f, Math.min(TL.frames, f + CH), path.join(segDir, `seg_${String(f).padStart(6, '0')}.mp4`)]);
   const workers = Math.max(1, Math.min(4, os.cpus().length));
@@ -145,9 +149,9 @@ async function renderAll(force) {
     }
   }));
   const list = path.join(segDir, 'list.txt'); fs.writeFileSync(list, jobs.map(j => `file '${j[2]}'`).join('\n'));
-  fs.mkdirSync(path.join(ROOT, 'output'), { recursive: true });
-  const out = path.join(ROOT, 'output', 'amis-harvest-festival.mp4');
-  const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-i', path.join(ROOT, 'build', 'mix.wav'),
+  fs.mkdirSync(path.join(PROJ, 'output'), { recursive: true });
+  const out = path.join(PROJ, 'output', TL.output || 'amis-harvest-festival.mp4');
+  const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-i', path.join(PROJ, 'build', 'mix.wav'),
     '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '48000', '-t', String(TL.total), '-movflags', '+faststart', out], { stdio: 'inherit' });
   if (r.status !== 0) process.exit(r.status);
   console.log('wrote', out);

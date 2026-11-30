@@ -7,6 +7,7 @@
 輸出 build/mix.wav（48kHz 立體聲）。
 """
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -15,6 +16,8 @@ from scipy import signal
 from scipy.io import wavfile
 
 ROOT = Path(__file__).resolve().parent.parent
+# PROJECT 環境變數指定影片專案目錄（預設是本目錄，也就是原本的豐年祭影片）
+PROJ = (ROOT / os.environ.get("PROJECT", ".")).resolve()
 SR = 48000
 BPM = 80
 BEAT = 60.0 / BPM
@@ -103,7 +106,7 @@ def shaker(rng, dur=0.09):
 
 
 def main():
-    tl = json.loads((ROOT / "build" / "timeline.json").read_text())
+    tl = json.loads((PROJ / "build" / "timeline.json").read_text())
     total = tl["total"]
     N = int(total * SR)
     rng = np.random.default_rng(20261123)
@@ -121,7 +124,7 @@ def main():
     def curve(idx):
         c = np.zeros(N, dtype=np.float32)
         for sc in tl["scenes"]:
-            v = MOOD[sc["id"]][idx]
+            v = (sc["mood"] if "mood" in sc else MOOD.get(sc["id"], (0.4, False, False)))[idx]
             c[int(sc["start"] * SR): int((sc["start"] + sc["dur"]) * SR)] = float(v)
         return smooth(c, int(1.5 * SR))
 
@@ -207,8 +210,8 @@ def main():
 
     mix = music + voice[:, None]
     mix *= 0.97 / max(0.97, np.max(np.abs(mix)))
-    (ROOT / "build").mkdir(exist_ok=True)
-    wavfile.write(ROOT / "build" / "mix.wav", SR, (mix * 32767).astype(np.int16))
+    (PROJ / "build").mkdir(exist_ok=True)
+    wavfile.write(PROJ / "build" / "mix.wav", SR, (mix * 32767).astype(np.int16))
     rms = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
     print(f"mix.wav {N / SR:.2f}s  voice rms {rms(voice):.1f} dB  music rms {rms(music):.1f} dB")
 

@@ -20,8 +20,10 @@ from pathlib import Path
 import edge_tts
 
 ROOT = Path(__file__).resolve().parent.parent
+# PROJECT 環境變數指定影片專案目錄（預設是本目錄，也就是原本的豐年祭影片）
+PROJ = (ROOT / os.environ.get("PROJECT", ".")).resolve()
 OUT = ROOT / "audio" / "lines"
-REC = ROOT / "recordings"
+REC = PROJ / "recordings"
 REC_EXT = (".m4a", ".mp3", ".wav", ".aac", ".ogg", ".flac")
 PROXY = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
 
@@ -120,7 +122,7 @@ def import_recording(src):
 
 
 async def main():
-    data = json.loads((ROOT / "script" / "narration.json").read_text())
+    data = json.loads((PROJ / "script" / "narration.json").read_text())
     voice, rate = data["voice"], data.get("rate", "+0%")
     OUT.mkdir(parents=True, exist_ok=True)
     sem = asyncio.Semaphore(4)
@@ -133,6 +135,7 @@ async def main():
     used = 0
     for si, sc in enumerate(data["scenes"]):
         for i, line in enumerate(sc["lines"]):
+            line = line if isinstance(line, str) else line["say"]
             key = f"{si:02d}-{i + 1:02d}"
             if key in recs:
                 items.append((sc["id"], i, line, import_recording(recs[key])))
@@ -182,7 +185,8 @@ async def main():
         })
         total += end - begin
         chars += len(bare(say_text(line)))
-    (ROOT / "audio" / "lines.json").write_text(
+    (PROJ / "audio").mkdir(parents=True, exist_ok=True)
+    (PROJ / "audio" / "lines.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=1))
     print(f"自己的錄音 {used} 句，AI 配音 {len(items) - used} 句")
     print(f"lines={len(items)} chars={chars} speech={total:.1f}s "
