@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """逐句產生旁白配音（edge-tts，zh-TW 語音），並輸出每句的長度與字幕時間點。
 
+自己錄的句子放在 recordings/，檔名用錄音稿的編號（例如 recordings/03-05.m4a，
+支援 m4a/mp3/wav/aac/ogg/flac）。有錄音的句子用錄音，沒有的仍用 AI 配音。
+
 輸出：
   audio/lines/<hash>.mp3   每句的語音（依 聲音+語速+文字 快取）
   audio/lines.json         每句的長度、字幕片段與片段起始時間
@@ -18,6 +21,8 @@ import edge_tts
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "audio" / "lines"
+REC = ROOT / "recordings"
+REC_EXT = (".m4a", ".mp3", ".wav", ".aac", ".ogg", ".flac")
 PROXY = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
 
 MARK = re.compile(r"\{([^|{}]+)\|([^|{}]+)\}")
@@ -102,14 +107,37 @@ async def synth(text, voice, rate, path, sem):
                 await asyncio.sleep(2 * (attempt + 1))
 
 
+def import_recording(src):
+    """把使用者的錄音轉成 24kHz 單聲道 mp3，並把音量調到和 AI 配音相近"""
+    st = src.stat()
+    h = hashlib.sha1(f"{src.name}|{st.st_size}|{int(st.st_mtime)}".encode()).hexdigest()[:12]
+    dst = OUT / f"rec_{h}.mp3"
+    if not dst.exists():
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-ac", "1", "-ar", "24000",
+                        "-af", "highpass=f=70,loudnorm=I=-19:TP=-2:LRA=9", "-b:a", "96k", str(dst)],
+                       check=True)
+    return dst
+
+
 async def main():
     data = json.loads((ROOT / "script" / "narration.json").read_text())
     voice, rate = data["voice"], data.get("rate", "+0%")
     OUT.mkdir(parents=True, exist_ok=True)
     sem = asyncio.Semaphore(4)
     jobs, items = [], []
-    for sc in data["scenes"]:
+    recs = {}
+    if REC.is_dir():
+        for f in REC.iterdir():
+            if f.suffix.lower() in REC_EXT:
+                recs[f.stem] = f
+    used = 0
+    for si, sc in enumerate(data["scenes"]):
         for i, line in enumerate(sc["lines"]):
+            key = f"{si:02d}-{i + 1:02d}"
+            if key in recs:
+                items.append((sc["id"], i, line, import_recording(recs[key])))
+                used += 1
+                continue
             say = say_text(line)
             h = hashlib.sha1(f"{voice}|{rate}|{say}".encode()).hexdigest()[:12]
             p = OUT / f"{h}.mp3"
@@ -123,7 +151,14 @@ async def main():
     result, total, chars = {}, 0.0, 0
     for sid, i, line, p in items:
         dur, begin, end = audio_span(p)
-        words = json.loads(p.with_suffix(".json").read_text())
+        wj = p.with_suffix(".json")
+        if wj.exists():
+            words = json.loads(wj.read_text())
+        else:
+            # 自己的錄音沒有逐字時間：依字數平均分配字幕片段
+            n_all = max(1, len(bare(say_text(line))))
+            words = [{"t": begin + (end - begin) * k / n_all, "text": ch}
+                     for k, ch in enumerate(bare(say_text(line)))]
         # 每個片段的起始時間 = 累計字數對應到的詞的時間
         cum, acc = [], 0
         for w in words:
@@ -149,6 +184,7 @@ async def main():
         chars += len(bare(say_text(line)))
     (ROOT / "audio" / "lines.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=1))
+    print(f"自己的錄音 {used} 句，AI 配音 {len(items) - used} 句")
     print(f"lines={len(items)} chars={chars} speech={total:.1f}s "
           f"({chars / total:.2f} 字/秒)")
     for sid, ls in result.items():

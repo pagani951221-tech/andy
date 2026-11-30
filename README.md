@@ -41,6 +41,10 @@ npm install
 ./build.sh
 ```
 
+### 換成自己的聲音
+
+照著 [`script/recording-script.md`](script/recording-script.md) 錄音，檔名用每句的編號（例如 `recordings/03-05.m4a`），放進 `recordings/` 後重跑 `./build.sh`。有錄音的句子會用你的聲音，沒有的仍用 AI 配音，可以分次補錄。
+
 修改講稿後重跑 `./build.sh` 即可；動畫會依新的語音長度自動對齊。要換聲音，改 `script/narration.json` 的 `voice` 與 `rate`。
 
 檢查單一畫面：`node src/render.js sheet out.png dance:20 home:11`（`場景id:場景內秒數`）。
