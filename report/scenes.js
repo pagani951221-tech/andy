@@ -118,13 +118,16 @@ const ART = {
     person(ctx, CX, 900, 1.05, { g: 'f', skin: 0, back: true, armL: [-50, -200], armR: [50, -200] });
     person(ctx, CX + 180, 900, 1.05, { crown: false, skin: 2, armL: [-30, -60 - sw * 10], armR: [40, -70 - sw * 10] });
   },
-  names(ctx, t) {
+  names(ctx, t, T, info) {
     paperBg(ctx, t);
-    L.termCard(ctx, CX - 470, 250, 440, 340, 'Ilisin', '伊利信', 1, { accent: C.red, romanSize: 96, zhSize: 46 });
-    L.termCard(ctx, CX + 30, 250, 440, 340, "Kiloma'an", '基魯馬安', 1, { accent: C.teal, romanSize: 80, zhSize: 46 });
-    tag(ctx, '遵守禁忌・祭祀', CX - 250, 680, { size: 42, bg: C.red, padX: 30, padY: 14 });
-    tag(ctx, '家族團聚', CX + 250, 680, { size: 42, bg: C.teal, padX: 30, padY: 14 });
-    txt(ctx, '「豐年祭」是外來的譯名', CX, 160, { size: 52, serif: true });
+    const tribe = info && info.sc.id === 's1';
+    const [a, b] = tribe ? [['Pangcah', '邦查', '自稱：人、同族的人'], ["'Amis", '阿美', '外界常用的稱呼']]
+      : [['Ilisin', '伊利信', '遵守禁忌・祭祀'], ["Kiloma'an", '基魯馬安', '家族團聚']];
+    L.termCard(ctx, CX - 470, 250, 440, 340, a[0], a[1], 1, { accent: C.red, romanSize: 88, zhSize: 46 });
+    L.termCard(ctx, CX + 30, 250, 440, 340, b[0], b[1], 1, { accent: C.teal, romanSize: 80, zhSize: 46 });
+    tag(ctx, a[2], CX - 250, 680, { size: 40, bg: C.red, padX: 26, padY: 14 });
+    tag(ctx, b[2], CX + 250, 680, { size: 40, bg: C.teal, padX: 26, padY: 14 });
+    txt(ctx, tribe ? '阿美族的名稱' : '「豐年祭」是外來的譯名', CX, 160, { size: 52, serif: true });
   },
   myth(ctx, t, T) {
     sky(ctx, skyMix('dawn', 'day', 0.25), 640);
@@ -186,8 +189,19 @@ const ART = {
     const r = rng(77);
     for (let i = 0; i < 14; i++) { const p = i / 13, [x, y] = P(lerp(121.12, 121.58, p) + (i % 2 ? 0.06 : -0.04), lerp(22.72, 24.02, p)), ph = ((t * 0.35 - p * 0.8) % 1 + 1) % 1; circle(ctx, x, y, 7, C.red); alpha(ctx, 1 - ph, () => { ctx.beginPath(); ctx.arc(x, y, 8 + ph * 40, 0, Math.PI * 2); ctx.strokeStyle = C.gold; ctx.lineWidth = 4; ctx.stroke(); }); }
     const [hx, hy] = P(121.6, 23.98), [tx, ty] = P(121.14, 22.76);
-    tag(ctx, '花蓮｜8 月', hx + 150, hy - 10, { size: 40, bg: C.black, padX: 24, padY: 12 });
-    tag(ctx, '臺東｜7 月', tx + 170, ty + 10, { size: 40, bg: C.red, padX: 24, padY: 12 });
+    if (info && info.sc.id === 's1') {
+      // 第一段：分布地區
+      const [px, py] = P(120.78, 22.05);
+      [[121.52, 25.04], [121.3, 24.96], [120.31, 22.63], [120.68, 24.15]].forEach(([lo, la]) => { const [x, y] = P(lo, la); circle(ctx, x, y, 12, C.grey); circle(ctx, x, y, 6, C.white); });
+      const [ox, oy] = P(121.3, 24.96);
+      tag(ctx, '花蓮', hx + 110, hy - 10, { size: 40, bg: C.black, padX: 24, padY: 12 });
+      tag(ctx, '臺東', tx + 130, ty + 10, { size: 40, bg: C.red, padX: 24, padY: 12 });
+      tag(ctx, '屏東', px + 120, py + 10, { size: 36, bg: C.orange, padX: 22, padY: 10 });
+      tag(ctx, '其他縣市', ox - 40, oy - 70, { size: 34, bg: C.grey, padX: 20, padY: 10 });
+    } else {
+      tag(ctx, '花蓮｜8 月', hx + 150, hy - 10, { size: 40, bg: C.black, padX: 24, padY: 12 });
+      tag(ctx, '臺東｜7 月', tx + 170, ty + 10, { size: 40, bg: C.red, padX: 24, padY: 12 });
+    }
   },
   plaza(ctx, t, T) {
     landscape(ctx, t, { horizon: 600 });
@@ -307,6 +321,42 @@ const ART = {
     person(ctx, CX + 330, 900, 1.9, { g: 'f', look: 'taitung', skin: 1, sway: sw });
     for (let i = 0; i < 3; i++) { const ph = (t * 0.3 + i * 0.33) % 1; alpha(ctx, Math.sin(ph * Math.PI), () => note(ctx, CX - 300 + i * 300, 300 - ph * 120, 1.3, C.red)); }
   },
+  population(ctx, t, T) {
+    paperBg(ctx, t);
+    txt(ctx, '臺灣人口最多的原住民族', CX, 190, { size: 52, serif: true });
+    txt(ctx, '約', CX - 330, 380, { size: 70 }); txt(ctx, '23', CX - 110, 350, { size: 230, color: C.red, serif: true }); txt(ctx, '萬多人', CX + 230, 380, { size: 74 });
+    for (let i = 0; i < 9; i++) { const on = i < 3; person(ctx, CX - 400 + i * 100, 790, 0.62, { look: on ? 'hualien' : 'modern', shirt: '#CDBFA8', pants: '#B5A791', hair: on ? '#1E1917' : '#A89A86', skin: on ? i : 2, crown: on, g: i % 2 ? 'f' : 'm', noShadow: true, bob: on ? beat(T) * 4 : 0 }); }
+    alpha(ctx, 0.9, () => { ctx.strokeStyle = C.red; ctx.lineWidth = 6; ctx.setLineDash([16, 12]); rr(ctx, CX - 450, 600, 300, 220, 24); ctx.stroke(); ctx.setLineDash([]); });
+    txt(ctx, '占原住民族人口三分之一以上', CX, 900, { size: 44, color: C.red });
+  },
+  language(ctx, t, T) {
+    paperBg(ctx, t);
+    const bub = (x, y, w, s, sub, col, ph) => { const k = 1 + 0.03 * Math.sin(t * 2 + ph); ctx.save(); ctx.translate(x, y); ctx.scale(k, k); rr(ctx, -w / 2, -70, w, 140, 40); ctx.fillStyle = col; ctx.fill(); poly(ctx, [[-30, 66], [10, 66], [-40, 110]], col); txt(ctx, s, 0, -14, { size: 58, color: C.white, serif: true }); txt(ctx, sub, 0, 42, { size: 32, color: C.cream }); ctx.restore(); };
+    bub(CX - 230, 250, 400, "Nga'ay ho", '你好', C.teal, 0); bub(CX + 250, 330, 320, 'Aray', '謝謝', C.red, 1.5); bub(CX - 120, 470, 380, 'Pangcah', '人、同族的人', C.orange, 3);
+    person(ctx, CX - 260, 920, 1.15, { look: 'elder', hair: '#B8B0A8', skin: 1, sing: Math.abs(Math.sin(t * 3)) * 0.8 });
+    person(ctx, CX + 20, 930, 1.0, { g: 'f', skin: 0, crown: false, sing: Math.abs(Math.sin(t * 3 + 1.5)) * 0.6, flip: -1 });
+    tag(ctx, '南島語系', CX + 300, 760, { size: 50, bg: C.black, padX: 34, padY: 16 });
+  },
+  family(ctx, t, T) {
+    landscape(ctx, t, { horizon: 600 }); ground(ctx, 760, '#D8C08A', 6, 7);
+    house(ctx, CX - 200, 820, 1.6); palm(ctx, 1050, 820, 1.0, t, 3);
+    const wv = Math.sin(t * 2) * 10;
+    person(ctx, CX + 80, 940, 1.25, { g: 'f', look: 'elder', hair: '#B8B0A8', skin: 1, armR: [60, -150 + wv] });
+    person(ctx, CX + 250, 950, 1.15, { g: 'f', skin: 0 });
+    person(ctx, CX + 390, 960, 0.8, { skin: 2, crown: false }); person(ctx, CX - 50, 970, 0.75, { g: 'f', skin: 1, crown: false });
+    tag(ctx, '母系親屬制度', CX + 160, 520, { size: 48, bg: C.red, padX: 30, padY: 14 });
+  },
+  callresponse(ctx, t, T) {
+    landscape(ctx, t, { horizon: 560 }); ell(ctx, CX, 860, 560, 130, '#D8C08A');
+    const cyc = (t % 3) / 3, lead = cyc < 0.45, pulse = lead ? cyc / 0.45 : (cyc - 0.5) / 0.5;
+    person(ctx, 200, 940, 1.35, { look: 'elder', hair: '#8A8580', skin: 1, sing: lead ? 1 : 0, armR: [50, -150], bag: true });
+    const list = []; for (let i = 0; i < 6; i++) list.push({ x: 450 + i * 120, y: 880 - Math.sin(i / 5 * Math.PI) * 40, s: 0.95, g: i % 2 ? 'f' : 'm', skin: i, sing: !lead && pulse > 0 ? 1 : 0 });
+    danceLine(ctx, list, T, { amp: 0.6 });
+    if (lead) for (let i = 0; i < 3; i++) wave(ctx, 240, 680, 60 + i * 50 + pulse * 40, -0.9, 0.6, C.gold, 10, (1 - pulse) * 0.95);
+    else if (pulse > 0) for (let i = 0; i < 3; i++) wave(ctx, 750, 640, 260 + i * 60 + pulse * 60, Math.PI * 1.15, Math.PI * 1.85, '#FF8A70', 10, (1 - pulse) * 0.9);
+    tag(ctx, '領唱', 200, 560, { size: 48, bg: lead ? C.gold : 'rgba(0,0,0,0.45)', fg: lead ? C.black : C.white, padX: 32, padY: 14 });
+    tag(ctx, '答唱', 760, 450, { size: 48, bg: !lead ? C.red : 'rgba(0,0,0,0.45)', padX: 32, padY: 14 });
+  },
   nature(ctx, t, T) {
     landscape(ctx, t, { horizon: 560, seaOn: true, sunX: 880, sunY: 230 });
     field(ctx, -40, 1200, 860, 1090, t, 'rice', 9, 1.2);
@@ -417,8 +467,9 @@ function hero(ctx, t, S, sc, meta, all) {
     if (c > 0) {
       alpha(ctx, c * 0.5, () => { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); });
       txt(ctx, '這份報告會介紹', W / 2, 220, { size: 60, color: C.white, a: c });
-      const topics = ['起源', '時間', '意義', '流程', '年齡階級', '飲食', '現代傳承'], at = sc.lines[2].start + 1.6;
-      topics.forEach((s, k) => { const x = W / 2 + (k - 3) * 250, y = k % 2 ? 470 : 380; pop(ctx, x, y, prog(t, at + k * 0.55, 0.5) * c, () => tag(ctx, s, x, y, { size: 50, bg: [C.red, C.teal, C.orange, C.black, C.green, C.pink, C.sea][k], padX: 30, padY: 16 })); });
+      const topics = ['文化背景', '起源', '時間', '意義', '流程', '歌舞與服飾', '年齡階級', '飲食', '現代傳承', '文化價值'], at = sc.lines[2].start + 1.2;
+      const cols = [C.teal, C.red, C.sea, C.orange, C.black, C.pink, C.green, C.orange, C.sea, C.red];
+      topics.forEach((s, k) => { const x = W / 2 + ((k % 5) - 2) * 340, y = k < 5 ? 380 : 500; pop(ctx, x, y, prog(t, at + k * 0.6, 0.5) * c, () => tag(ctx, s, x, y, { size: 46, bg: cols[k], padX: 28, padY: 16 })); });
     }
   } else {
     const a0 = win(t, sc.lines[0].start - 0.2, sc.lines[1].start - 0.1, 0.5);
