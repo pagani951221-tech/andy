@@ -4,3 +4,5 @@ output/*.part.mp4
 recordings/
 recordings_raw/
 output/
+voices/
+*.clone

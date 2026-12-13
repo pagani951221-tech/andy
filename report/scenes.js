@@ -170,7 +170,7 @@ const ART = {
   ladder(ctx, t, T, info) {
     paperBg(ctx, t, '#F4E8D2');
     const levels = [{ y: 900, x: 60, name: '年幼階級', s: 0.72, crown: false }, { y: 740, x: 400, name: '青年階級', s: 0.9 }, { y: 580, x: 740, name: '年長階級', s: 0.95, elder: true }];
-    const hi = info.sc.id === 's7' && info.p >= 0 ? 2 - info.p : -1;
+    const hi = info.sc.id === 's7' && info.p >= 1 ? 3 - info.p : -1;
     levels.forEach((lv, i) => {
       ctx.fillStyle = ['#E6D3AC', '#D7BC8A', '#C6A56D'][i]; ctx.fillRect(lv.x, lv.y, 1200, H - lv.y); band(ctx, lv.x, lv.y, i === 2 ? 1200 : 340, 18);
       const on = hi === i, dim = hi >= 0 && !on;
@@ -492,7 +492,8 @@ function hero(ctx, t, S, sc, meta, all) {
       });
       txt(ctx, '資料來源', 1360, 250, { size: 44, color: C.gold, a: cr });
       (meta.sources || []).forEach((s, k) => txt(ctx, '・' + s, 960, 330 + k * 80, { size: 30, color: C.cream, align: 'left', bold: false, a: cr }));
-      txt(ctx, (() => { const v = [...new Set(all.flatMap(q => q.lines.map(l => l.rec)).filter(Boolean))]; const ai = all.some(q => q.lines.some(l => !l.rec)); return `配音：${v.join('、')}${ai ? '（其餘段落暫用 AI 語音）' : ''}｜動畫與配樂：程式生成｜人物與服飾為示意畫法`; })(), W / 2, 1000, { size: 26, color: '#9C9488', bold: false, a: cr });
+      txt(ctx, (() => { const v = [...new Set(all.flatMap(q => q.lines.map(l => l.rec)).filter(Boolean))], cl = [...new Set(all.flatMap(q => q.lines.map(l => l.clone)).filter(Boolean))]; const ai = all.some(q => q.lines.some(l => !l.rec && !l.clone)); return `配音：${v.join('、')}${cl.length ? `｜部分句子為 AI 模擬聲音（經本人同意）：${cl.join('、')}` : ''}${ai ? '｜其餘段落暫用 AI 語音' : ''}`; })(), W / 2, 975, { size: 26, color: '#9C9488', bold: false, a: cr });
+      txt(ctx, '動畫與配樂：程式生成｜人物與服飾為示意畫法', W / 2, 1025, { size: 24, color: '#9C9488', bold: false, a: cr });
     }
   }
 }
@@ -567,7 +568,7 @@ function slide(ctx, t, S, sc) {
   if (sc.source) txt(ctx, sc.source, W - 70, TOP - 22, { size: 24, color: '#F6D9C8', bold: false, align: 'right' });
   // 組員親自配音時標出配音者
   const cur = sc.lines[info.i];
-  if (cur && cur.rec) { const ra = win(t, cur.start - 0.2, cur.start + cur.dur + 0.3, 0.3); tag(ctx, `組員配音：${cur.rec}`, 175, 1046, { size: 28, bg: C.teal, padX: 20, padY: 9, a: ra }); }
+  if (cur && (cur.rec || cur.clone)) { const ra = win(t, cur.start - 0.2, cur.start + cur.dur + 0.3, 0.3), lab = cur.rec ? `組員配音：${cur.rec}` : `AI 模擬聲音：${cur.clone}（經本人同意）`; const tw = measure(ctx, lab, 28) + 40; tag(ctx, lab, 30 + tw / 2, 1046, { size: 28, bg: cur.rec ? C.teal : C.orange, padX: 20, padY: 9, a: ra }); }
   // 頁碼
   const TL = render.TL, secs = TL.scenes.filter(q => q.num), page = secs.findIndex(q => q.id === sc.id) + 2;
   txt(ctx, `${page} / ${secs.length + 2}`, W - 60, 1046, { size: 26, color: C.grey, align: 'right', bold: false });
