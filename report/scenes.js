@@ -492,7 +492,7 @@ function hero(ctx, t, S, sc, meta, all) {
       });
       txt(ctx, '資料來源', 1360, 250, { size: 44, color: C.gold, a: cr });
       (meta.sources || []).forEach((s, k) => txt(ctx, '・' + s, 960, 330 + k * 80, { size: 30, color: C.cream, align: 'left', bold: false, a: cr }));
-      txt(ctx, '配音：駱蕾、陳姵潔、張芸禎（部分段落）＋ AI 語音合成｜動畫與配樂：程式生成｜人物與服飾為示意畫法', W / 2, 1000, { size: 26, color: '#9C9488', bold: false, a: cr });
+      txt(ctx, (() => { const v = [...new Set(all.flatMap(q => q.lines.map(l => l.rec)).filter(Boolean))]; const ai = all.some(q => q.lines.some(l => !l.rec)); return `配音：${v.join('、')}${ai ? '（其餘段落暫用 AI 語音）' : ''}｜動畫與配樂：程式生成｜人物與服飾為示意畫法`; })(), W / 2, 1000, { size: 26, color: '#9C9488', bold: false, a: cr });
     }
   }
 }
