@@ -5,6 +5,7 @@ const { W, H, C, clamp, lerp, prog, E, win, rng, mix, alpha, rr, circle, ell, li
   sky, skyMix, sun, cloud, stars, mountain, sea, ground, field, house, palm, fire, person, danceLine, danceCircle, taiwan,
   fish, note, jar, betel, bagIcon, wave, feather, nightTint, check } = L;
 
+const { createCanvas } = require('@napi-rs/canvas');
 const CX = 575;            // 插圖的視覺中心（右邊留給重點卡）
 const CARD = { x: 1150, y: 110, w: 720, h: 830 };
 const NUMS = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
@@ -496,12 +497,84 @@ function hero(ctx, t, S, sc, meta, all) {
   }
 }
 
+
+// ---------------------------------------------------------------- 簡報模式
+// 每一段是一張投影片：上方標題列、左邊重點文字、右邊圖片框。
+const artA = createCanvas(W, H), artAx = artA.getContext('2d');
+const artB = createCanvas(W, H), artBx = artB.getContext('2d');
+const FRAME = { x: 1010, y: 196, w: 850, h: 740 };
+const TOP = 150;
+
+function artToCanvas(t, S, sc) {
+  // 把插圖畫在離屏畫布上（換圖時交叉淡化），再放進投影片的圖片框
+  const i = lineIndex(sc, t), key = artOf(sc, i), prev = i > 0 ? artOf(sc, i - 1) : key;
+  const info = { sc, i, p: pOf(sc, i) };
+  const since = t - (sc.lines[i].start - 0.35);
+  const fn = k => ART[k] || ART.coast;
+  artAx.save(); artAx.setTransform(1, 0, 0, 1, 0, 0); artAx.globalAlpha = 1;
+  if (key !== prev && since < 0.7) {
+    fn(prev)(artAx, t, S.T, { ...info, p: pOf(sc, i - 1) }); artAx.restore();
+    artBx.save(); artBx.setTransform(1, 0, 0, 1, 0, 0); fn(key)(artBx, t, S.T, info); artBx.restore();
+    artAx.save(); artAx.globalAlpha = E.io(clamp(since / 0.7)); artAx.drawImage(artB, 0, 0); artAx.restore();
+  } else { fn(key)(artAx, t, S.T, info); artAx.restore(); }
+  return info;
+}
+
+function slide(ctx, t, S, sc) {
+  const info = artToCanvas(t, S, sc);
+  // 投影片底色
+  ctx.fillStyle = '#FBF6EC'; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.globalAlpha = 0.045; ctx.strokeStyle = C.red; ctx.lineWidth = 3;
+  for (let y = TOP + 60; y < H; y += 150) for (let x = 0; x < W; x += 150) { const cx = x + ((y / 150) % 2 ? 75 : 0); ctx.beginPath(); ctx.moveTo(cx, y - 40); ctx.lineTo(cx + 40, y); ctx.lineTo(cx, y + 40); ctx.lineTo(cx - 40, y); ctx.closePath(); ctx.stroke(); }
+  ctx.restore();
+  // 標題列
+  ctx.fillStyle = C.red; ctx.fillRect(0, 0, W, TOP); band(ctx, 0, TOP, W, 20, { bg: C.black, c1: C.gold, c2: C.red, shift: t * 16 });
+  tag(ctx, `第${sc.num}段`, 150, TOP / 2 + 2, { size: 40, bg: C.gold, fg: C.black, padX: 26, padY: 12 });
+  txt(ctx, sc.title, 280, TOP / 2 + 4, { size: 66, color: C.white, serif: true, align: 'left' });
+  if (sc.by) txt(ctx, `報告人：${sc.by}`, W - 70, TOP / 2 - (sc.source ? 8 : -4), { size: 38, color: C.cream, align: 'right' });
+  // 圖片框
+  const { x, y, w, h } = FRAME;
+  ctx.save(); ctx.globalAlpha = 0.18; rr(ctx, x + 8, y + 12, w, h, 30); ctx.fillStyle = '#000'; ctx.fill(); ctx.restore();
+  rr(ctx, x - 10, y - 10, w + 20, h + 20, 36); ctx.fillStyle = C.white; ctx.fill();
+  ctx.save(); rr(ctx, x, y, w, h, 28); ctx.clip();
+  const sw = 1080 * w / h, sx = clamp(CX - sw / 2, 0, W - sw);
+  ctx.drawImage(artA, sx, 0, sw, 1080, x, y, w, h); ctx.restore();
+  // 重點文字
+  const pts = sc.points || [], n = pts.length, p = info.p, X0 = 80, TW = 880;
+  let cy = TOP + 70;
+  let [rowH, tSize, dSize] = n <= 3 ? [108, 52, 38] : n <= 4 ? [96, 48, 36] : n <= 6 ? [80, 42, 33] : [68, 38, 31];
+  const room = 930 - cy;
+  for (let k = 0; k < 14; k++) {
+    const dl = p >= 0 && pts[p] ? wrap(ctx, pts[p].d, dSize, TW - 100).length : 0;
+    if (n * (rowH + 10) + (p >= 0 ? dl * (dSize + 14) + 16 : 0) <= room) break;
+    rowH -= 4; tSize = Math.max(32, tSize - 1); dSize = Math.max(27, dSize - 1);
+  }
+  pts.forEach((pt, k) => {
+    const on = k === p, done = k < p, future = k > p;
+    const det = on ? wrap(ctx, pt.d, dSize, TW - 100) : [];
+    const hh = rowH + (on ? det.length * (dSize + 14) + 16 : 0);
+    const ap = on ? prog(t, sc.lines[info.i].start - 0.3, 0.4) : 1;
+    alpha(ctx, future ? (p < 0 ? 0.8 : 0.35) : done ? 0.6 : 1, () => {
+      if (on) { rr(ctx, X0 - 20, cy - 8, TW, hh, 20); ctx.fillStyle = mix('#FBF6EC', '#F7DFA0', ap); ctx.fill(); ctx.fillStyle = C.red; rr(ctx, X0 - 20, cy - 8, 12, hh, 6); ctx.fill(); }
+      const my = cy + rowH / 2 - 6;
+      circle(ctx, X0 + 36, my, 28, on ? C.red : done ? C.ink : '#B9AE9C');
+      if (done) check(ctx, X0 + 36, my, 0.7, C.white); else txt(ctx, String(k + 1), X0 + 36, my + 1, { size: 30, color: C.white });
+      txt(ctx, pt.t, X0 + 86, my + 1, { size: tSize, align: 'left', color: on ? C.deepRed : C.ink });
+      det.forEach((q, j) => txt(ctx, q, X0 + 86, cy + rowH - 2 + j * (dSize + 14), { size: dSize, align: 'left', bold: false, color: C.ink, a: ap }));
+    });
+    cy += hh + 10;
+  });
+  if (sc.source) txt(ctx, sc.source, W - 70, TOP - 22, { size: 24, color: '#F6D9C8', bold: false, align: 'right' });
+  // 頁碼
+  const TL = render.TL, secs = TL.scenes.filter(q => q.num), page = secs.findIndex(q => q.id === sc.id) + 2;
+  txt(ctx, `${page} / ${secs.length + 2}`, W - 60, 1046, { size: 26, color: C.grey, align: 'right', bold: false });
+}
+
 function render(ctx, t, S, sc) {
   const TL = render.TL;
   if (sc.kind === 'hero') { drawArt(ctx, t, S, sc); hero(ctx, t, S, sc, TL.meta || {}, TL.scenes); return; }
   if (sc.placeholder) { ART.placeholder(ctx, t); placeholder(ctx, t, sc); sectionCard(ctx, t, sc); return; }
-  const info = drawArt(ctx, t, S, sc);
-  pointCard(ctx, t, sc, info);
+  slide(ctx, t, S, sc);
   sectionCard(ctx, t, sc);
 }
 
