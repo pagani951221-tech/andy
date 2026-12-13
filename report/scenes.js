@@ -492,8 +492,8 @@ function hero(ctx, t, S, sc, meta, all) {
       });
       txt(ctx, '資料來源', 1360, 250, { size: 44, color: C.gold, a: cr });
       (meta.sources || []).forEach((s, k) => txt(ctx, '・' + s, 960, 330 + k * 80, { size: 30, color: C.cream, align: 'left', bold: false, a: cr }));
-      { const v = [...new Set(all.flatMap(q => q.lines.map(l => l.rec)).filter(Boolean))], cl = [...new Set(all.flatMap(q => q.lines.map(l => l.clone)).filter(Boolean))], ai = all.some(q => q.lines.some(l => !l.rec && !l.clone));
-        const rows = [`配音：${v.join('、')}`]; if (cl.length) rows.push(`部分句子為 AI 模擬聲音（經本人同意）：${cl.join('、')}`); if (ai) rows.push('開場、第一段、第六段與結尾暫用 AI 語音'); rows.push('動畫與配樂：程式生成｜人物與服飾為示意畫法');
+      { const v = [...new Set(all.flatMap(q => q.lines.map(l => l.rec)).filter(Boolean))], cl = [...new Set(all.flatMap(q => q.lines.map(l => l.clone)).filter(c => c && c !== '使用者'))], ai = all.some(q => q.lines.some(l => !l.rec && !l.clone));
+        const rows = [`配音：${v.join('、')}`]; if (cl.length) rows.push(`部分句子為 AI 模擬聲音（經本人同意）：${cl.join('、')}`); if (all.some(q => q.lines.some(l => l.clone === '使用者'))) rows.push('第六段為 AI 模擬聲音（以錄音者本人的聲音為樣本，經本人同意）'); if (ai) rows.push('開場、第一段與結尾為 AI 語音'); rows.push('動畫與配樂：程式生成｜人物與服飾為示意畫法');
         rows.forEach((r, k) => txt(ctx, r, W / 2, 1056 - (rows.length - 1 - k) * 34, { size: 25, color: '#9C9488', bold: false, a: cr })); }
 
     }
@@ -570,7 +570,7 @@ function slide(ctx, t, S, sc) {
   if (sc.source) txt(ctx, sc.source, W - 70, TOP - 22, { size: 24, color: '#F6D9C8', bold: false, align: 'right' });
   // 組員親自配音時標出配音者
   const cur = sc.lines[info.i];
-  if (cur && (cur.rec || cur.clone)) { const ra = win(t, cur.start - 0.2, cur.start + cur.dur + 0.3, 0.3), lab = cur.rec ? `組員配音：${cur.rec}` : `AI 模擬聲音：${cur.clone}（經本人同意）`; const tw = measure(ctx, lab, 28) + 40; tag(ctx, lab, 30 + tw / 2, 1046, { size: 28, bg: cur.rec ? C.teal : C.orange, padX: 20, padY: 9, a: ra }); }
+  if (cur && (cur.rec || cur.clone)) { const ra = win(t, cur.start - 0.2, cur.start + cur.dur + 0.3, 0.3), vlab = ((render.TL.meta || {}).voices || {})[cur.clone], lab = cur.rec ? `組員配音：${cur.rec}` : (vlab && vlab.label) || `AI 模擬聲音：${cur.clone}（經本人同意）`; const tw = measure(ctx, lab, 28) + 40; tag(ctx, lab, 30 + tw / 2, 1046, { size: 28, bg: cur.rec ? C.teal : C.orange, padX: 20, padY: 9, a: ra }); }
   // 頁碼
   const TL = render.TL, secs = TL.scenes.filter(q => q.num), page = secs.findIndex(q => q.id === sc.id) + 2;
   txt(ctx, `${page} / ${secs.length + 2}`, W - 60, 1046, { size: 26, color: C.grey, align: 'right', bold: false });
