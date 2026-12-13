@@ -26,11 +26,18 @@ def main():
     win = int(0.03 * SR)
     energy = np.convolve(a ** 2, np.ones(win) / win, "same")
 
-    def quiet(t, span=0.35):
+    span0 = float(os.environ.get("SPAN", "0.35"))  # 切點可移動的範圍（秒）
+
+    def quiet(t, span=span0):
         if t <= 0 or t >= len(a) / SR:
             return min(max(t, 0), len(a) / SR)
         i0, i1 = int(max(0, t - span) * SR), int(min(len(a) / SR, t + span) * SR)
-        return (i0 + int(np.argmin(energy[i0:i1]))) / SR
+        # 找最安靜的位置；靜音區段很長時取中間
+        seg = energy[i0:i1]
+        low = np.where(seg <= seg.min() * 4 + 1e-9)[0]
+        runs = np.split(low, np.where(np.diff(low) > 1)[0] + 1)
+        best = max(runs, key=len)
+        return (i0 + int(best[len(best) // 2])) / SR
 
     pts = [quiet(t) for t in cuts]
     out = PROJ / "recordings"
