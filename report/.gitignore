@@ -1,2 +1,6 @@
 build/
 output/*.part.mp4
+# 組員的錄音與含錄音的成品只留在本機，不上傳 GitHub
+recordings/
+recordings_raw/
+output/

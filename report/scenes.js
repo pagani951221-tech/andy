@@ -492,7 +492,7 @@ function hero(ctx, t, S, sc, meta, all) {
       });
       txt(ctx, '資料來源', 1360, 250, { size: 44, color: C.gold, a: cr });
       (meta.sources || []).forEach((s, k) => txt(ctx, '・' + s, 960, 330 + k * 80, { size: 30, color: C.cream, align: 'left', bold: false, a: cr }));
-      txt(ctx, '旁白：AI 語音合成（第一版）｜動畫與配樂：程式生成｜人物與服飾為示意畫法', W / 2, 1000, { size: 26, color: '#9C9488', bold: false, a: cr });
+      txt(ctx, '配音：駱蕾、陳姵潔、張芸禎（部分段落）＋ AI 語音合成｜動畫與配樂：程式生成｜人物與服飾為示意畫法', W / 2, 1000, { size: 26, color: '#9C9488', bold: false, a: cr });
     }
   }
 }
@@ -565,6 +565,9 @@ function slide(ctx, t, S, sc) {
     cy += hh + 10;
   });
   if (sc.source) txt(ctx, sc.source, W - 70, TOP - 22, { size: 24, color: '#F6D9C8', bold: false, align: 'right' });
+  // 組員親自配音時標出配音者
+  const cur = sc.lines[info.i];
+  if (cur && cur.rec) { const ra = win(t, cur.start - 0.2, cur.start + cur.dur + 0.3, 0.3); tag(ctx, `組員配音：${cur.rec}`, 175, 1046, { size: 28, bg: C.teal, padX: 20, padY: 9, a: ra }); }
   // 頁碼
   const TL = render.TL, secs = TL.scenes.filter(q => q.num), page = secs.findIndex(q => q.id === sc.id) + 2;
   txt(ctx, `${page} / ${secs.length + 2}`, W - 60, 1046, { size: 26, color: C.grey, align: 'right', bold: false });

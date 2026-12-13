@@ -2,3 +2,6 @@ node_modules/
 build/
 __pycache__/
 *.pyc
+
+# 組員錄音轉出的片段
+audio/lines/rec_*
