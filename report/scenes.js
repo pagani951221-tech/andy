@@ -498,11 +498,13 @@ function hero(ctx, t, S, sc, meta, all) {
       alpha(ctx, cr, () => band(ctx, W / 2 - 300, 170, 600, 18, { shift: t * 30 }));
       const secs = all.filter(s => s.num);
       txt(ctx, '組員分工', 420, 250, { size: 44, color: C.gold, a: cr });
+      txt(ctx, '各段資料蒐集與配音', 420, 300, { size: 26, color: '#C9BFAE', bold: false, a: cr });
       secs.forEach((s, k) => {
-        const y = 320 + k * 58, who = s.by || '（待補）';
+        const y = 360 + k * 54, who = s.by || '（待補）';
         txt(ctx, `${s.num}、${s.placeholder ? '（待補）' : s.title}`, 120, y, { size: 32, color: C.white, align: 'left', a: cr });
         txt(ctx, who, 740, y, { size: 32, color: s.by ? C.cream : '#8C8478', align: 'right', a: cr });
       });
+      { const ed = meta.editors || [], y = 360 + secs.length * 54 + 30; if (ed.length) { alpha(ctx, cr, () => line(ctx, 120, y - 30, 740, y - 30, 'rgba(255,255,255,0.25)', 2)); txt(ctx, '後製剪輯', 120, y + 8, { size: 32, color: C.gold, align: 'left', a: cr }); txt(ctx, ed.join('、'), 740, y + 8, { size: 32, color: C.cream, align: 'right', a: cr }); } }
       txt(ctx, '資料來源', 1360, 250, { size: 44, color: C.gold, a: cr });
       (meta.sources || []).forEach((s, k) => txt(ctx, '・' + s, 960, 330 + k * 80, { size: 30, color: C.cream, align: 'left', bold: false, a: cr }));
       { const v = [...new Set(all.flatMap(q => q.lines.map(l => l.rec)).filter(Boolean))], cl = [...new Set(all.flatMap(q => q.lines.map(l => l.clone)).filter(c => c && c !== '使用者'))], ai = all.some(q => q.lines.some(l => !l.rec && !l.clone));
