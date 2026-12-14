@@ -27,9 +27,9 @@ def main():
     tm = nar.get("timing", {})
     lead, tail = tm.get("lead", LEAD), tm.get("tail", TAIL)
     open_extra, end_extra = tm.get("open_extra", OPEN_EXTRA), tm.get("end_extra", END_EXTRA)
-    speech = sum(l["dur"] for s in scenes for l in lines[s["id"]])
-    n_gaps = sum(len(lines[s["id"]]) - 1 for s in scenes)
-    fixed = len(scenes) * (lead + tail) + open_extra + end_extra
+    speech = sum(l["dur"] for s in scenes for l in lines.get(s["id"], []))
+    n_gaps = sum(max(0, len(lines.get(s["id"], [])) - 1) for s in scenes)
+    fixed = sum(s.get("hold", 0) if not lines.get(s["id"]) else lead + tail for s in scenes) + (0 if not lines.get(scenes[0]["id"]) else open_extra) + (0 if not lines.get(scenes[-1]["id"]) else end_extra)
     if "gap" in tm:
         # 句間停頓固定，總長隨旁白長度而定
         gap = tm["gap"]
@@ -44,7 +44,7 @@ def main():
     for idx, sc in enumerate(scenes):
         t = lead + (open_extra if idx == 0 else 0.0)
         ls = []
-        for k, l in enumerate(lines[sc["id"]]):
+        for k, l in enumerate(lines.get(sc["id"], [])):
             subs = []
             for j, s in enumerate(l["subs"]):
                 e = l["subs"][j + 1]["t"] if j + 1 < len(l["subs"]) else l["dur"]
@@ -54,8 +54,8 @@ def main():
             meta = {} if isinstance(src, str) else {a: b for a, b in src.items() if a != "say"}
             ls.append({"file": l["file"], "trim": l["trim"], "start": round(t, 3),
                        "dur": l["dur"], "subs": subs, **meta})
-            t += l["dur"] + (gap if k < len(lines[sc["id"]]) - 1 else 0.0)
-        dur = t + tail + (end_extra if idx == len(scenes) - 1 else 0.0)
+            t += l["dur"] + (gap if k < len(lines.get(sc["id"], [])) - 1 else 0.0)
+        dur = sc["hold"] if not lines.get(sc["id"]) else t + tail + (end_extra if idx == len(scenes) - 1 else 0.0)
         info = {a: b for a, b in sc.items() if a not in ("lines", "id", "title")}
         out.append({"id": sc["id"], "title": sc.get("title", ""), "index": idx,
                     "start": cursor, "dur": dur, "lines": ls, **info})

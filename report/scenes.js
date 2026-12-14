@@ -371,6 +371,7 @@ function artOf(sc, i) { return (sc.lines[i] && sc.lines[i].art) || sc.art || 'co
 function pOf(sc, i) { let p = -1; for (let k = 0; k <= i; k++) if (sc.lines[k].p !== undefined) p = sc.lines[k].p; return p; }
 
 function drawArt(ctx, t, S, sc) {
+  if (!sc.lines.length) { ctx.save(); (ART[sc.art] || ART.coast)(ctx, t, S.T, { sc, i: 0, p: -1 }); ctx.restore(); return { sc, i: 0, p: -1 }; }
   const i = lineIndex(sc, t), key = artOf(sc, i), prev = i > 0 ? artOf(sc, i - 1) : key;
   const info = { sc, i, p: pOf(sc, i) };
   const since = t - (sc.lines[i].start - 0.35);
@@ -449,6 +450,17 @@ function placeholder(ctx, t, sc) {
 // 開場與結尾
 function hero(ctx, t, S, sc, meta, all) {
   const i = lineIndex(sc, t);
+  if (sc.id === 'open' && !sc.lines.length) {
+    // 沒有旁白的封面
+    const ta = win(t, 0.5, sc.dur + 5, 0.6), up = (1 - E.out(prog(t, 0.5, 1.0))) * 40;
+    alpha(ctx, ta * 0.45, () => { ctx.fillStyle = '#1A1024'; ctx.fillRect(0, 0, W, H); });
+    tag(ctx, '分組報告', W / 2, 300 + up, { size: 40, bg: C.gold, fg: C.black, padX: 30, padY: 12, a: ta });
+    alpha(ctx, ta, () => band(ctx, W / 2 - 330, 384 + up, 660, 20, { shift: t * 30 }));
+    txt(ctx, meta.title, W / 2, 500 + up, { size: 170, color: C.white, serif: true, a: ta, stroke: 'rgba(60,10,10,0.55)', sw: 14 });
+    alpha(ctx, ta, () => band(ctx, W / 2 - 330, 610 + up, 660, 20, { shift: -t * 30 }));
+    txt(ctx, meta.subtitle, W / 2, 690 + up, { size: 52, color: C.cream, a: ta, serif: true });
+    return;
+  }
   if (sc.id === 'open') {
     const ta = win(t, 0.6, sc.lines[0].start - 0.2, 0.6);
     if (ta > 0) {
@@ -473,12 +485,13 @@ function hero(ctx, t, S, sc, meta, all) {
       topics.forEach((s, k) => { const x = W / 2 + ((k % 5) - 2) * 340, y = k < 5 ? 380 : 500; pop(ctx, x, y, prog(t, at + k * 0.6, 0.5) * c, () => tag(ctx, s, x, y, { size: 46, bg: cols[k], padX: 28, padY: 16 })); });
     }
   } else {
-    const a0 = win(t, sc.lines[0].start - 0.2, sc.lines[1].start - 0.1, 0.5);
-    [['感謝', 0.4], ['團聚', 1.3], ['傳承', 2.6]].forEach(([s, at], k) => pop(ctx, 560 + k * 400, 330, prog(t, sc.lines[0].start + at, 0.6) * a0, () => { circle(ctx, 560 + k * 400, 330, 150, 'rgba(193,39,45,0.92)'); ctx.strokeStyle = C.gold; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(560 + k * 400, 330, 132, 0, Math.PI * 2); ctx.stroke(); txt(ctx, s, 560 + k * 400, 332, { size: 100, color: C.white, serif: true }); }));
-    const a1 = win(t, sc.lines[1].start - 0.2, sc.lines[1].start + sc.lines[1].dur + 1.6, 0.5);
+    const L0 = sc.lines.length ? sc.lines : [{ start: -9, dur: 0 }, { start: 0.2, dur: 1.6 }];
+    const a0 = sc.lines.length ? win(t, L0[0].start - 0.2, L0[1].start - 0.1, 0.5) : 0;
+    [['感謝', 0.4], ['團聚', 1.3], ['傳承', 2.6]].forEach(([s, at], k) => pop(ctx, 560 + k * 400, 330, prog(t, L0[0].start + at, 0.6) * a0, () => { circle(ctx, 560 + k * 400, 330, 150, 'rgba(193,39,45,0.92)'); ctx.strokeStyle = C.gold; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(560 + k * 400, 330, 132, 0, Math.PI * 2); ctx.stroke(); txt(ctx, s, 560 + k * 400, 332, { size: 100, color: C.white, serif: true }); }));
+    const a1 = win(t, L0[1].start - 0.2, L0[1].start + L0[1].dur + 1.6, 0.5);
     txt(ctx, '謝謝大家', W / 2, 340, { size: 170, color: C.gold, serif: true, a: a1, stroke: 'rgba(0,0,20,0.4)', sw: 14 });
     // 片尾：組員分工與資料來源
-    const cr = prog(t, sc.lines[1].start + sc.lines[1].dur + 1.8, 0.9);
+    const cr = prog(t, L0[1].start + L0[1].dur + 1.8, 0.9);
     if (cr > 0) {
       alpha(ctx, cr * 0.85, () => { ctx.fillStyle = '#0A1020'; ctx.fillRect(0, 0, W, H); });
       txt(ctx, meta.title, W / 2, 110, { size: 80, serif: true, color: C.white, a: cr });

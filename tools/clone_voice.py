@@ -42,7 +42,7 @@ def main():
         for i, line in enumerate(sc["lines"]):
             if isinstance(line, dict) and line.get("clone"):
                 text = line.get("gen") or MARK.sub(lambda m: m.group(2), line["say"])  # gen：只給語音用的唸法
-                key = f"{si:02d}-{i + 1:02d}"
+                key = f"{sc.get('key', f'{si:02d}')}-{i + 1:02d}"
                 who = line["clone"]
                 sig = hashlib.sha1(f"{who}|{voices[who]['ref']}|{text}".encode()).hexdigest()[:12]
                 out = PROJ / "recordings" / f"{key}.wav"

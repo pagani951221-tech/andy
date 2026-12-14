@@ -1,286 +1,7 @@
 {
- "open": [
-  {
-   "file": "audio/lines/4876eb2f984d.mp3",
-   "trim": 0.224,
-   "dur": 4.3,
-   "subs": [
-    {
-     "text": "你知道",
-     "t": 0.0
-    },
-    {
-     "text": "阿美族一年當中最重要的日子是什麼時候嗎？",
-     "t": 0.782
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/e58b7501b3f3.mp3",
-   "trim": 0.203,
-   "dur": 2.571,
-   "subs": [
-    {
-     "text": "答案，就是每年夏天的豐年祭",
-     "t": 0.0
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/15f32229e608.mp3",
-   "trim": 0.19,
-   "dur": 5.728,
-   "subs": [
-    {
-     "text": "這份報告將從阿美族的文化背景開始",
-     "t": 0.0
-    },
-    {
-     "text": "一路介紹到豐年祭的現代傳承",
-     "t": 3.304
-    }
-   ]
-  }
- ],
- "s1": [
-  {
-   "file": "audio/lines/daca4902ee77.mp3",
-   "trim": 0.207,
-   "dur": 7.193,
-   "subs": [
-    {
-     "text": "阿美族的文化背景。阿美族是臺灣原住民族之一",
-     "t": 0.0
-    },
-    {
-     "text": "也是目前人口最多的原住民族",
-     "t": 4.719
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/5fd2e7af6a39.mp3",
-   "trim": 0.207,
-   "dur": 4.418,
-   "subs": [
-    {
-     "text": "阿美族的自稱為Pangcah",
-     "t": 0.0
-    },
-    {
-     "text": "一般解釋為「人」或「同族的人」",
-     "t": 1.902
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/fcc21b10aadb.mp3",
-   "trim": 0.205,
-   "dur": 2.678,
-   "subs": [
-    {
-     "text": "「Amis」則是外界較常使用的稱呼",
-     "t": 0.0
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/4e35bd0b9eeb.mp3",
-   "trim": 0.208,
-   "dur": 6.418,
-   "subs": [
-    {
-     "text": "阿美族具有悠久的族群歷史",
-     "t": 0.0
-    },
-    {
-     "text": "並在臺灣東部發展出獨特的族群文化與生活方式",
-     "t": 2.416
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/cca24bda0b7a.mp3",
-   "trim": 0.219,
-   "dur": 7.698,
-   "subs": [
-    {
-     "text": "阿美族的分布地區：阿美族主要分布在臺灣東部",
-     "t": 0.0
-    },
-    {
-     "text": "沿著花東縱谷及東部海岸形成不同的部落聚落",
-     "t": 4.108
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/0e9c29ab2048.mp3",
-   "trim": 0.231,
-   "dur": 12.148,
-   "subs": [
-    {
-     "text": "花蓮地區：是阿美族重要的傳統分布區域。臺東地區",
-     "t": 0.0
-    },
-    {
-     "text": "同樣是阿美族人口集中的地區。屏東地區",
-     "t": 5.602
-    },
-    {
-     "text": "也有部分阿美族族人居住",
-     "t": 10.112
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/573b30f91274.mp3",
-   "trim": 0.196,
-   "dur": 7.065,
-   "subs": [
-    {
-     "text": "其他縣市：因為現代工作、求學及人口遷移",
-     "t": 0.0
-    },
-    {
-     "text": "阿美族族人也分布在臺灣其他地區",
-     "t": 4.241
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/9339eaca7a26.mp3",
-   "trim": 0.208,
-   "dur": 7.163,
-   "subs": [
-    {
-     "text": "阿美族的人口概況",
-     "t": 0.0
-    },
-    {
-     "text": "阿美族是臺灣原住民族中人口最多的族群",
-     "t": 1.595
-    },
-    {
-     "text": "人口約23萬多人",
-     "t": 5.296
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/aabcb5bcffdb.mp3",
-   "trim": 0.207,
-   "dur": 6.73,
-   "subs": [
-    {
-     "text": "約占臺灣原住民族總人口的三分之一以上",
-     "t": 0.0
-    },
-    {
-     "text": "族群人口主要集中在花蓮及臺東地區",
-     "t": 3.483
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/f93b9e770505.mp3",
-   "trim": 0.205,
-   "dur": 6.523,
-   "subs": [
-    {
-     "text": "阿美族的文化特色。語言文化：阿美族有自己的族語",
-     "t": 0.0
-    },
-    {
-     "text": "屬於南島語系",
-     "t": 5.285
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/2b331cebe398.mp3",
-   "trim": 0.205,
-   "dur": 7.637,
-   "subs": [
-    {
-     "text": "不同地區的阿美族語在發音、詞彙及使用方式上可能有所差異",
-     "t": 0.0
-    },
-    {
-     "text": "反映出各地部落的文化特色",
-     "t": 5.409
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/4e76e4dc8a56.mp3",
-   "trim": 0.209,
-   "dur": 11.445,
-   "subs": [
-    {
-     "text": "部落共同體",
-     "t": 0.0
-    },
-    {
-     "text": "阿美族傳統上以部落作為重要的社會生活單位",
-     "t": 1.152
-    },
-    {
-     "text": "族人之間具有密切的親屬及社群關係",
-     "t": 5.245
-    },
-    {
-     "text": "重視彼此合作與共同參與部落事務",
-     "t": 8.542
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/26790db387fe.mp3",
-   "trim": 0.206,
-   "dur": 11.629,
-   "subs": [
-    {
-     "text": "母系親屬制度",
-     "t": 0.0
-    },
-    {
-     "text": "阿美族傳統社會具有母系制度的特色",
-     "t": 1.315
-    },
-    {
-     "text": "親屬關係及家族延續以母系為重要基礎",
-     "t": 4.648
-    },
-    {
-     "text": "女性在家庭與家族關係中具有重要地位",
-     "t": 8.312
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/b0d7f58246c0.mp3",
-   "trim": 0.205,
-   "dur": 9.755,
-   "subs": [
-    {
-     "text": "地域文化差異：阿美族分布範圍廣",
-     "t": 0.0
-    },
-    {
-     "text": "不同地區因為自然環境、歷史發展及部落交流",
-     "t": 3.166
-    },
-    {
-     "text": "逐漸形成不同的地域文化特色",
-     "t": 7.296
-    }
-   ]
-  }
- ],
  "s2": [
   {
-   "file": "audio/lines/rec_558c72305675.mp3",
+   "file": "audio/lines/rec_3a0f4c30aba0.mp3",
    "trim": 0.121,
    "dur": 3.239,
    "subs": [
@@ -291,9 +12,9 @@
    ]
   },
   {
-   "file": "audio/lines/rec_32cd910a5a16.mp3",
+   "file": "audio/lines/rec_bbb6b1478f6e.mp3",
    "trim": 0.284,
-   "dur": 16.108,
+   "dur": 16.012,
    "subs": [
     {
      "text": "豐年祭（阿美族語",
@@ -301,20 +22,20 @@
     },
     {
      "text": "Ilisin或Kiloma'an）是阿美族一年中最重要的傳統祭典",
-     "t": 2.05
+     "t": 2.038
     },
     {
      "text": "核心意義不只是「慶豐收」",
-     "t": 8.786
+     "t": 8.734
     },
     {
      "text": "更結合了敬祖、除穢與年齡階級訓練",
-     "t": 11.715
+     "t": 11.645
     }
    ]
   },
   {
-   "file": "audio/lines/rec_7be3480da09d.mp3",
+   "file": "audio/lines/rec_216cfa779fe6.mp3",
    "trim": 0.355,
    "dur": 11.309,
    "subs": [
@@ -333,7 +54,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_87eeb71b4860.mp3",
+   "file": "audio/lines/rec_a3f0154fb8f4.mp3",
    "trim": 0.0,
    "dur": 13.464,
    "subs": [
@@ -356,7 +77,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_30eef2957a6e.mp3",
+   "file": "audio/lines/rec_4e9f0acffefd.mp3",
    "trim": 0.0,
    "dur": 11.16,
    "subs": [
@@ -375,7 +96,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_fb955eb8184a.mp3",
+   "file": "audio/lines/rec_2223916a77d6.mp3",
    "trim": 0.356,
    "dur": 12.364,
    "subs": [
@@ -394,7 +115,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_ff1c11ab853b.mp3",
+   "file": "audio/lines/rec_c09c38aaecf4.mp3",
    "trim": 0.0,
    "dur": 11.424,
    "subs": [
@@ -413,7 +134,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_f84e20fef458.mp3",
+   "file": "audio/lines/rec_ab3e3796e5b8.mp3",
    "trim": 0.0,
    "dur": 11.184,
    "subs": [
@@ -428,7 +149,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_78ff845dff46.mp3",
+   "file": "audio/lines/rec_4d6379d1f257.mp3",
    "trim": 0.0,
    "dur": 10.248,
    "subs": [
@@ -447,9 +168,9 @@
    ]
   },
   {
-   "file": "audio/lines/rec_c8b45c498d09.mp3",
+   "file": "audio/lines/rec_2824f10ba27a.mp3",
    "trim": 0.0,
-   "dur": 26.088,
+   "dur": 24.72,
    "subs": [
     {
      "text": "農閒總結與重整",
@@ -457,26 +178,26 @@
     },
     {
      "text": "7、8月糧食全數入倉、進入農閒期後",
-     "t": 2.341
+     "t": 2.218
     },
     {
      "text": "部落便舉辦豐年祭感謝祖靈、送走厄運",
-     "t": 7.358
+     "t": 6.972
     },
     {
      "text": "並趁這段空檔召開部落會議、進行男性年齡階級晉升訓練",
-     "t": 12.71
+     "t": 12.043
     },
     {
      "text": "為下一個耕作年度儲備人力與凝聚力",
-     "t": 20.737
+     "t": 19.649
     }
    ]
   }
  ],
  "s3": [
   {
-   "file": "audio/lines/rec_b4ae1d6650fc.mp3",
+   "file": "audio/lines/rec_82460f77e2b7.mp3",
    "trim": 1.366,
    "dur": 2.426,
    "subs": [
@@ -487,7 +208,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_835b6c7b22b3.mp3",
+   "file": "audio/lines/rec_8728af7b527a.mp3",
    "trim": 0.689,
    "dur": 3.751,
    "subs": [
@@ -498,7 +219,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_0e251322f096.mp3",
+   "file": "audio/lines/rec_0f7499741ae0.mp3",
    "trim": 0.664,
    "dur": 3.416,
    "subs": [
@@ -509,9 +230,9 @@
    ]
   },
   {
-   "file": "audio/lines/rec_0ea045c66ddf.mp3",
-   "trim": 0.459,
-   "dur": 5.901,
+   "file": "audio/lines/rec_9328dbabd7cf.mp3",
+   "trim": 0.46,
+   "dur": 5.299,
    "subs": [
     {
      "text": "舉辦時間：臺東地區多從7月開始",
@@ -519,14 +240,14 @@
     },
     {
      "text": "花蓮地區則多集中於8月",
-     "t": 3.305
+     "t": 2.968
     }
    ]
   },
   {
-   "file": "audio/lines/rec_30dd1984f3a6.mp3",
+   "file": "audio/lines/rec_c8e4005a9601.mp3",
    "trim": 0.37,
-   "dur": 5.558,
+   "dur": 5.438,
    "subs": [
     {
      "text": "舉辦地點：各部落的祭典廣場、集會所或指定場地",
@@ -535,7 +256,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_c7abb3f11260.mp3",
+   "file": "audio/lines/rec_a58b31f6e4eb.mp3",
    "trim": 0.198,
    "dur": 4.962,
    "subs": [
@@ -546,7 +267,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_4dc7fbff94c5.mp3",
+   "file": "audio/lines/rec_a26ddae7f301.mp3",
    "trim": 0.303,
    "dur": 7.977,
    "subs": [
@@ -565,9 +286,9 @@
    ]
   },
   {
-   "file": "audio/lines/rec_2af8104cef06.mp3",
+   "file": "audio/lines/rec_2c888110fc75.mp3",
    "trim": 0.155,
-   "dur": 13.285,
+   "dur": 9.253,
    "subs": [
     {
      "text": "豐年祭由各部落自行舉辦，不僅展現地方文化特色",
@@ -575,16 +296,16 @@
     },
     {
      "text": "也讓族人有機會團聚並傳承傳統",
-     "t": 7.971
+     "t": 5.552
     }
    ]
   }
  ],
  "s4": [
   {
-   "file": "audio/lines/rec_037438b8c12b.mp3",
+   "file": "audio/lines/rec_b7894789d5ef.mp3",
    "trim": 0.0,
-   "dur": 3.216,
+   "dur": 3.072,
    "subs": [
     {
      "text": "豐年祭的目的與意義",
@@ -593,7 +314,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_88ccf5f35f09.mp3",
+   "file": "audio/lines/rec_f4bed4a2870e.mp3",
    "trim": 0.0,
    "dur": 4.032,
    "subs": [
@@ -604,7 +325,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_9bd1949b05c0.mp3",
+   "file": "audio/lines/rec_cf29e78c6bf6.mp3",
    "trim": 0.0,
    "dur": 7.104,
    "subs": [
@@ -619,7 +340,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_c635cdb5e424.mp3",
+   "file": "audio/lines/rec_7827bbb762e7.mp3",
    "trim": 0.0,
    "dur": 6.096,
    "subs": [
@@ -630,7 +351,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_1930dbf6737b.mp3",
+   "file": "audio/lines/rec_b659c9baaed6.mp3",
    "trim": 0.0,
    "dur": 5.88,
    "subs": [
@@ -641,7 +362,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_186a7ce169a4.mp3",
+   "file": "audio/lines/rec_44f0bdfab8de.mp3",
    "trim": 0.349,
    "dur": 1.811,
    "subs": [
@@ -652,7 +373,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_cc5b03a00027.mp3",
+   "file": "audio/lines/rec_57cf6de2b813.mp3",
    "trim": 0.329,
    "dur": 6.079,
    "subs": [
@@ -667,7 +388,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_5685bf0dbbbc.mp3",
+   "file": "audio/lines/rec_156a077ddcae.mp3",
    "trim": 0.375,
    "dur": 6.513,
    "subs": [
@@ -682,7 +403,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_c566da4abb09.mp3",
+   "file": "audio/lines/rec_51d4a36f49b4.mp3",
    "trim": 0.375,
    "dur": 1.785,
    "subs": [
@@ -693,7 +414,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_32975755ad23.mp3",
+   "file": "audio/lines/rec_b73ac646d504.mp3",
    "trim": 0.35,
    "dur": 5.362,
    "subs": [
@@ -704,7 +425,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_30ac8a3b1ecc.mp3",
+   "file": "audio/lines/rec_326b1b02e926.mp3",
    "trim": 0.297,
    "dur": 5.655,
    "subs": [
@@ -721,7 +442,7 @@
  ],
  "s5": [
   {
-   "file": "audio/lines/rec_e8be0c5d37b3.mp3",
+   "file": "audio/lines/rec_fa7aad8a34cf.mp3",
    "trim": 1.43,
    "dur": 1.69,
    "subs": [
@@ -732,9 +453,9 @@
    ]
   },
   {
-   "file": "audio/lines/rec_dbe11919d188.mp3",
+   "file": "audio/lines/rec_47cd99fdfc2e.mp3",
    "trim": 0.457,
-   "dur": 8.639,
+   "dur": 8.591,
    "subs": [
     {
      "text": "祭典準備",
@@ -742,16 +463,16 @@
     },
     {
      "text": "部落族人整理祭典場地、準備食物與祭祀用品",
-     "t": 0.987
+     "t": 0.982
     },
     {
      "text": "並由年齡階級組織分配工作",
-     "t": 5.677
+     "t": 5.646
     }
    ]
   },
   {
-   "file": "audio/lines/rec_00121e1bc750.mp3",
+   "file": "audio/lines/rec_b8d167635d34.mp3",
    "trim": 0.208,
    "dur": 7.712,
    "subs": [
@@ -766,7 +487,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_fad8ec6aac19.mp3",
+   "file": "audio/lines/rec_37b998348aaa.mp3",
    "trim": 0.384,
    "dur": 9.48,
    "subs": [
@@ -785,7 +506,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_aa8172ecb3df.mp3",
+   "file": "audio/lines/rec_b39ab2599baf.mp3",
    "trim": 0.383,
    "dur": 11.761,
    "subs": [
@@ -804,9 +525,9 @@
    ]
   },
   {
-   "file": "audio/lines/rec_a3ceb8387168.mp3",
+   "file": "audio/lines/rec_16ba07a38bac.mp3",
    "trim": 0.202,
-   "dur": 8.342,
+   "dur": 7.572,
    "subs": [
     {
      "text": "聚餐與分享：部落族人共同享用食物、交流感情",
@@ -814,14 +535,14 @@
     },
     {
      "text": "感謝一年來的收穫與付出",
-     "t": 5.283
+     "t": 4.796
     }
    ]
   },
   {
-   "file": "audio/lines/rec_cab13d7b74c4.mp3",
+   "file": "audio/lines/rec_b86f9bbe31b4.mp3",
    "trim": 0.093,
-   "dur": 10.731,
+   "dur": 10.443,
    "subs": [
     {
      "text": "送靈與祭典結束",
@@ -829,211 +550,18 @@
     },
     {
      "text": "部分部落會舉行送靈或相關結束儀式",
-     "t": 2.03
+     "t": 1.976
     },
     {
      "text": "感謝祖靈庇佑，象徵祭典告一段落",
-     "t": 6.671
-    }
-   ]
-  }
- ],
- "s6": [
-  {
-   "file": "audio/lines/rec_9148b4d2e5ce.mp3",
-   "trim": 0.296,
-   "dur": 1.384,
-   "subs": [
-    {
-     "text": "傳統歌舞與服飾",
-     "t": 0.0
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/rec_1f07527d12bc.mp3",
-   "trim": 0.446,
-   "dur": 4.522,
-   "subs": [
-    {
-     "text": "傳統歌唱",
-     "t": 0.0
-    },
-    {
-     "text": "歌唱是阿美族祭典中重要的文化表現方式",
-     "t": 0.822
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/rec_8e80b6255c64.mp3",
-   "trim": 0.339,
-   "dur": 6.069,
-   "subs": [
-    {
-     "text": "常見「領唱與答唱」的形式，由領唱者唱出旋律",
-     "t": 0.0
-    },
-    {
-     "text": "再由其他族人接續應和",
-     "t": 3.902
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/rec_9b956bd98b8f.mp3",
-   "trim": 0.538,
-   "dur": 7.094,
-   "subs": [
-    {
-     "text": "部分傳統歌謠具有多聲部合唱的特色",
-     "t": 0.0
-    },
-    {
-     "text": "不同祭典階段可能使用不同的歌謠",
-     "t": 3.661
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/rec_33b64dcf96b0.mp3",
-   "trim": 0.457,
-   "dur": 4.103,
-   "subs": [
-    {
-     "text": "透過歌謠傳承族語、部落歷史、信仰及生活經驗",
-     "t": 0.0
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/rec_3267f4b937bf.mp3",
-   "trim": 0.42,
-   "dur": 8.844,
-   "subs": [
-    {
-     "text": "傳統舞蹈：常見族人牽手或相互連結",
-     "t": 0.0
-    },
-    {
-     "text": "形成圓形或弧形隊伍，配合歌聲與節奏",
-     "t": 3.317
-    },
-    {
-     "text": "進行踏步及身體擺動",
-     "t": 6.854
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/rec_32a7ad42198f.mp3",
-   "trim": 0.527,
-   "dur": 4.441,
-   "subs": [
-    {
-     "text": "舞蹈不只是娛樂",
-     "t": 0.0
-    },
-    {
-     "text": "也具有祭祀及凝聚部落情感的意義",
-     "t": 1.413
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/rec_f0d252d132a2.mp3",
-   "trim": 0.509,
-   "dur": 7.939,
-   "subs": [
-    {
-     "text": "部分舞蹈會依照年齡階級安排隊伍與參與順序",
-     "t": 0.0
-    },
-    {
-     "text": "不同部落的舞步、隊形及參與規範有所差異",
-     "t": 4.179
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/rec_18d08ddc577f.mp3",
-   "trim": 0.378,
-   "dur": 5.814,
-   "subs": [
-    {
-     "text": "傳統服飾：常見紅、黑、白、藍、綠等色彩",
-     "t": 0.0
-    },
-    {
-     "text": "具有鮮豔的視覺特色",
-     "t": 3.539
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/rec_5991e5813f85.mp3",
-   "trim": 0.706,
-   "dur": 7.742,
-   "subs": [
-    {
-     "text": "男子服飾包含頭飾、上衣、片裙及佩袋等",
-     "t": 0.0
-    },
-    {
-     "text": "女子服飾包含頭巾、上衣、胸兜、裙子及佩袋等",
-     "t": 3.643
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/rec_fd93ec620186.mp3",
-   "trim": 0.509,
-   "dur": 7.747,
-   "subs": [
-    {
-     "text": "常見刺繡、珠飾、亮片、毛線及流蘇等裝飾",
-     "t": 0.0
-    },
-    {
-     "text": "帽飾與佩袋具有辨別身分及年齡階級的功能",
-     "t": 3.542
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/rec_d65eb309de52.mp3",
-   "trim": 0.681,
-   "dur": 5.103,
-   "subs": [
-    {
-     "text": "花蓮與臺東地區的服飾樣式有所不同",
-     "t": 0.0
-    },
-    {
-     "text": "各部落也有自己的特色",
-     "t": 3.14
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/rec_5e2cc5b3becd.mp3",
-   "trim": 0.409,
-   "dur": 5.375,
-   "subs": [
-    {
-     "text": "傳統服飾不只是裝飾",
-     "t": 0.0
-    },
-    {
-     "text": "更代表族群認同、社會地位與文化傳承",
-     "t": 1.935
+     "t": 6.492
     }
    ]
   }
  ],
  "s7": [
   {
-   "file": "audio/lines/rec_049bc3bc6608.mp3",
+   "file": "audio/lines/rec_a3460f07b4b0.mp3",
    "trim": 0.852,
    "dur": 3.18,
    "subs": [
@@ -1044,7 +572,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_5d620f2fb332.mp3",
+   "file": "audio/lines/rec_6311593d713b.mp3",
    "trim": 0.152,
    "dur": 5.152,
    "subs": [
@@ -1055,7 +583,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_7b264e385e76.mp3",
+   "file": "audio/lines/rec_bcee2b2c8b25.mp3",
    "trim": 0.0,
    "dur": 4.056,
    "subs": [
@@ -1066,7 +594,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_9ef1ac682809.mp3",
+   "file": "audio/lines/rec_0dff39556afb.mp3",
    "trim": 0.0,
    "dur": 3.816,
    "subs": [
@@ -1077,7 +605,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_fcc817073955.mp3",
+   "file": "audio/lines/rec_28e8985ab1c4.mp3",
    "trim": 0.124,
    "dur": 3.848,
    "subs": [
@@ -1088,9 +616,9 @@
    ]
   },
   {
-   "file": "audio/lines/rec_83c372c5321d.mp3",
+   "file": "audio/lines/rec_4493a27da4fd.mp3",
    "trim": 0.113,
-   "dur": 5.656,
+   "dur": 5.887,
    "subs": [
     {
      "text": "透過這種制度維持部落的秩序",
@@ -1098,12 +626,12 @@
     },
     {
      "text": "也讓年輕一代學習部落文化",
-     "t": 2.941
+     "t": 3.061
     }
    ]
   },
   {
-   "file": "audio/lines/rec_c5f0adf10899.mp3",
+   "file": "audio/lines/rec_194d54947e27.mp3",
    "trim": 0.328,
    "dur": 6.129,
    "subs": [
@@ -1118,7 +646,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_436dd1500ded.mp3",
+   "file": "audio/lines/rec_fba2de09ea67.mp3",
    "trim": 0.281,
    "dur": 6.559,
    "subs": [
@@ -1133,7 +661,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_be88bece46ca.mp3",
+   "file": "audio/lines/rec_eeabe4fca7d8.mp3",
    "trim": 0.443,
    "dur": 6.781,
    "subs": [
@@ -1150,9 +678,9 @@
  ],
  "s8": [
   {
-   "file": "audio/lines/rec_2b1e0ae6665c.mp3",
+   "file": "audio/lines/rec_c8e23f50c59d.mp3",
    "trim": 1.163,
-   "dur": 10.093,
+   "dur": 8.514,
    "subs": [
     {
      "text": "在祭典中，食物不只是料理",
@@ -1160,12 +688,12 @@
     },
     {
      "text": "也象徵著族人感謝豐收、分享食物及凝聚部落情感的文化",
-     "t": 3.172
+     "t": 2.676
     }
    ]
   },
   {
-   "file": "audio/lines/rec_f98951d6f348.mp3",
+   "file": "audio/lines/rec_0c54c620e876.mp3",
    "trim": 0.519,
    "dur": 9.801,
    "subs": [
@@ -1184,7 +712,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_435b954deec4.mp3",
+   "file": "audio/lines/rec_03a638ea4025.mp3",
    "trim": 0.371,
    "dur": 6.013,
    "subs": [
@@ -1199,7 +727,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_e948dfe04b71.mp3",
+   "file": "audio/lines/rec_99badf7e9419.mp3",
    "trim": 0.458,
    "dur": 6.574,
    "subs": [
@@ -1214,7 +742,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_8567a9b6a215.mp3",
+   "file": "audio/lines/rec_edcfce72d7ea.mp3",
    "trim": 0.54,
    "dur": 6.708,
    "subs": [
@@ -1229,7 +757,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_9bcf0198b894.mp3",
+   "file": "audio/lines/rec_ea3501d0bb40.mp3",
    "trim": 0.343,
    "dur": 8.009,
    "subs": [
@@ -1244,7 +772,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_7c04af566410.mp3",
+   "file": "audio/lines/rec_93989e899c3a.mp3",
    "trim": 0.383,
    "dur": 6.649,
    "subs": [
@@ -1259,7 +787,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_b455550fd049.mp3",
+   "file": "audio/lines/rec_86a7ca506a39.mp3",
    "trim": 0.398,
    "dur": 4.018,
    "subs": [
@@ -1270,7 +798,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_27c64269c228.mp3",
+   "file": "audio/lines/rec_3b1a277973df.mp3",
    "trim": 0.413,
    "dur": 6.835,
    "subs": [
@@ -1285,7 +813,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_63e7100aba3f.mp3",
+   "file": "audio/lines/rec_0cae9b42767b.mp3",
    "trim": 0.433,
    "dur": 10.319,
    "subs": [
@@ -1306,9 +834,9 @@
  ],
  "s9": [
   {
-   "file": "audio/lines/rec_576b7000c909.mp3",
+   "file": "audio/lines/rec_6c3a888c3b07.mp3",
    "trim": 0.507,
-   "dur": 8.417,
+   "dur": 8.229,
    "subs": [
     {
      "text": "現代社會的影響。受都市化及人口外移影響",
@@ -1316,14 +844,14 @@
     },
     {
      "text": "部分傳統祭儀逐漸簡化",
-     "t": 5.411
+     "t": 5.29
     }
    ]
   },
   {
-   "file": "audio/lines/rec_9b7f4654bab4.mp3",
+   "file": "audio/lines/rec_5ddd593ced81.mp3",
    "trim": 0.0,
-   "dur": 9.696,
+   "dur": 8.496,
    "subs": [
     {
      "text": "融入觀光活動與現代表演，提升文化能見度",
@@ -1331,12 +859,12 @@
     },
     {
      "text": "但也面臨過度商業化的問題",
-     "t": 5.818
+     "t": 5.098
     }
    ]
   },
   {
-   "file": "audio/lines/rec_940b362cf3ee.mp3",
+   "file": "audio/lines/rec_d98814ecf0db.mp3",
    "trim": 0.458,
    "dur": 5.83,
    "subs": [
@@ -1351,9 +879,9 @@
    ]
   },
   {
-   "file": "audio/lines/rec_4f7878ce3e97.mp3",
+   "file": "audio/lines/rec_29c920d001da.mp3",
    "trim": 0.421,
-   "dur": 7.451,
+   "dur": 7.163,
    "subs": [
     {
      "text": "二、青年參與。鼓勵青年返鄉參與豐年祭",
@@ -1361,12 +889,12 @@
     },
     {
      "text": "增強族群認同與歸屬感",
-     "t": 4.585
+     "t": 4.408
     }
    ]
   },
   {
-   "file": "audio/lines/rec_d0ccc5bbb27f.mp3",
+   "file": "audio/lines/rec_8b948788fca3.mp3",
    "trim": 0.326,
    "dur": 5.962,
    "subs": [
@@ -1377,9 +905,9 @@
    ]
   },
   {
-   "file": "audio/lines/rec_7c5728d8bf6c.mp3",
+   "file": "audio/lines/rec_f87fad7d6845.mp3",
    "trim": 0.401,
-   "dur": 5.119,
+   "dur": 5.095,
    "subs": [
     {
      "text": "結合現代創意與傳統文化，提升青年參與意願",
@@ -1388,7 +916,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_772fb96c687a.mp3",
+   "file": "audio/lines/rec_2079c6fc0b25.mp3",
    "trim": 0.418,
    "dur": 9.014,
    "subs": [
@@ -1407,7 +935,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_03e818ae9892.mp3",
+   "file": "audio/lines/rec_a01d6c2503a2.mp3",
    "trim": 0.467,
    "dur": 5.317,
    "subs": [
@@ -1418,9 +946,9 @@
    ]
   },
   {
-   "file": "audio/lines/rec_e0fecfb27165.mp3",
+   "file": "audio/lines/rec_8244ae53fada.mp3",
    "trim": 0.282,
-   "dur": 9.414,
+   "dur": 9.126,
    "subs": [
     {
      "text": "在現代化發展中",
@@ -1428,20 +956,20 @@
     },
     {
      "text": "維持祭典的神聖性與文化核心價值",
-     "t": 1.938
+     "t": 1.879
     },
     {
      "text": "尊重各部落的傳統與自主性",
-     "t": 6.091
+     "t": 5.905
     }
    ]
   }
  ],
  "s10": [
   {
-   "file": "audio/lines/rec_e646f8ebb93d.mp3",
+   "file": "audio/lines/rec_2b61ddfb8227.mp3",
    "trim": 1.25,
-   "dur": 6.535,
+   "dur": 6.502,
    "subs": [
     {
      "text": "豐年祭的文化價值與結論。傳承傳統文化與信仰",
@@ -1450,7 +978,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_c3c7fc681fd9.mp3",
+   "file": "audio/lines/rec_2c7ca13e46e2.mp3",
    "trim": 0.116,
    "dur": 8.404,
    "subs": [
@@ -1465,7 +993,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_a11fb32d9dbe.mp3",
+   "file": "audio/lines/rec_9faf65d9ec30.mp3",
    "trim": 0.148,
    "dur": 9.668,
    "subs": [
@@ -1484,9 +1012,9 @@
    ]
   },
   {
-   "file": "audio/lines/rec_f01b0d52bf71.mp3",
+   "file": "audio/lines/rec_25fcab209778.mp3",
    "trim": 0.204,
-   "dur": 7.644,
+   "dur": 7.572,
    "subs": [
     {
      "text": "凝聚族群情感與團結",
@@ -1494,12 +1022,12 @@
     },
     {
      "text": "豐年祭是一個族人共同參與的重要活動",
-     "t": 2.646
+     "t": 2.621
     }
    ]
   },
   {
-   "file": "audio/lines/rec_3fd95ff7b41b.mp3",
+   "file": "audio/lines/rec_c83c879b9d4d.mp3",
    "trim": 0.0,
    "dur": 7.44,
    "subs": [
@@ -1514,7 +1042,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_b9e424d7f4d6.mp3",
+   "file": "audio/lines/rec_cb4741a31016.mp3",
    "trim": 0.129,
    "dur": 6.951,
    "subs": [
@@ -1529,7 +1057,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_d1c2f040bc0d.mp3",
+   "file": "audio/lines/rec_57d3e6a4f37a.mp3",
    "trim": 0.17,
    "dur": 12.07,
    "subs": [
@@ -1548,7 +1076,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_6dbbc411d32a.mp3",
+   "file": "audio/lines/rec_329087626152.mp3",
    "trim": 0.16,
    "dur": 9.872,
    "subs": [
@@ -1563,7 +1091,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_e98a20b4f715.mp3",
+   "file": "audio/lines/rec_cf0caeaad760.mp3",
    "trim": 0.634,
    "dur": 6.878,
    "subs": [
@@ -1578,7 +1106,7 @@
    ]
   },
   {
-   "file": "audio/lines/rec_87d719d56024.mp3",
+   "file": "audio/lines/rec_b6c40817fb06.mp3",
    "trim": 0.0,
    "dur": 7.32,
    "subs": [
@@ -1593,9 +1121,9 @@
    ]
   },
   {
-   "file": "audio/lines/rec_20e1d12f523d.mp3",
+   "file": "audio/lines/rec_3b62a0e74db0.mp3",
    "trim": 0.189,
-   "dur": 9.675,
+   "dur": 9.291,
    "subs": [
     {
      "text": "此外，透過分享食物、共同參與祭典等活動",
@@ -1603,31 +1131,7 @@
     },
     {
      "text": "也展現出互助、分享與尊重彼此的精神",
-     "t": 4.984
-    }
-   ]
-  }
- ],
- "end": [
-  {
-   "file": "audio/lines/2a63d7717f54.mp3",
-   "trim": 0.199,
-   "dur": 4.484,
-   "subs": [
-    {
-     "text": "豐年祭，是感謝，是團聚，也是一代一代的傳承",
-     "t": 0.0
-    }
-   ]
-  },
-  {
-   "file": "audio/lines/0492a85c10b9.mp3",
-   "trim": 0.193,
-   "dur": 2.54,
-   "subs": [
-    {
-     "text": "以上是我們的報告，謝謝大家",
-     "t": 0.0
+     "t": 4.786
     }
    ]
   }

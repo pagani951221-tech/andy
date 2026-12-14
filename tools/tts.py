@@ -110,13 +110,13 @@ async def synth(text, voice, rate, path, sem):
 
 
 def import_recording(src):
-    """把使用者的錄音轉成 24kHz 單聲道 mp3，並把音量調到和 AI 配音相近"""
+    """把使用者的錄音轉成 24kHz 單聲道 mp3：句中超過 0.35 秒的停頓縮成 0.22 秒，音量調到和 AI 配音相近"""
     st = src.stat()
-    h = hashlib.sha1(f"{src.name}|{st.st_size}|{int(st.st_mtime)}".encode()).hexdigest()[:12]
+    h = hashlib.sha1(f"{src.name}|{st.st_size}|{int(st.st_mtime)}|v3".encode()).hexdigest()[:12]
     dst = OUT / f"rec_{h}.mp3"
     if not dst.exists():
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-ac", "1", "-ar", "24000",
-                        "-af", "highpass=f=70,loudnorm=I=-19:TP=-2:LRA=9", "-b:a", "96k", str(dst)],
+                        "-af", "highpass=f=70,silenceremove=stop_periods=-1:stop_duration=0.35:stop_threshold=-42dB:stop_silence=0.22,loudnorm=I=-19:TP=-2:LRA=9", "-b:a", "96k", str(dst)],
                        check=True)
     return dst
 
@@ -136,7 +136,7 @@ async def main():
     for si, sc in enumerate(data["scenes"]):
         for i, line in enumerate(sc["lines"]):
             line = line if isinstance(line, str) else line["say"]
-            key = f"{si:02d}-{i + 1:02d}"
+            key = f"{sc.get('key', f'{si:02d}')}-{i + 1:02d}"
             if key in recs:
                 items.append((sc["id"], i, line, import_recording(recs[key])))
                 used += 1

@@ -23,9 +23,10 @@ for si, sc in enumerate(d["scenes"]):
         head = f"第{sc['num']}段　{sc['title']}" + (f"（報告：{sc['by']}）" if sc.get("by") else "")
     else:
         head = "開場" if si == 0 else "結尾"
-    out += [f"## {si:02d}　{head}", ""]
+    k = sc.get("key", f"{si:02d}")
+    out += [f"## {k}　{head}", ""]
     for i, line in enumerate(sc["lines"]):
         t = line if isinstance(line, str) else line["say"]
-        out += [f"**{si:02d}-{i + 1:02d}**　" + MARK.sub(lambda m: f"__{m.group(1)}__（{m.group(2)}）", t), ""]
+        out += [f"**{k}-{i + 1:02d}**　" + MARK.sub(lambda m: f"__{m.group(1)}__（{m.group(2)}）", t), ""]
 (PROJ / "script" / "recording-script.md").write_text("\n".join(out))
 print("wrote", PROJ / "script" / "recording-script.md")
